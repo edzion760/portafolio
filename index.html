@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edison Aparicio · Portafolio</title>
+<meta name="claude:search" content="Portafolio profesional de un desarrollador front-end y de automatizaciones. Muestra una presentación personal, servicios, proyectos destacados con enlaces, stack de tecnologías, trayectoria y contacto. Diseño oscuro con acentos naranja y un diagrama animado de un flujo de automatización, al estilo de un sitio personal de desarrollador, con foto de perfil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: personal developer site, confident and sober
+   IDEA a running automation workflow (n8n canvas): nodes, wires, a message travelling
+   PICTURE the hero workflow WhatsApp -> agente IA -> Sheets -> pedido listo, token moving
+   COLOUR night aluminium #141517, panel #1c1d21, ink #e9eaec, orange #ff4f00 pointer
+   TYPE Geist 600 display + Geist text, Geist Mono for node labels only
+   LAYOUT laptop: title band across, workflow full width beneath; phone: title, vertical flow, buttons */
+:root{color-scheme:dark;--bg:#141517;--panel:#1c1d21;--panel2:#232428;--line:#33353b;--ink:#e9eaec;--mute:#a3a7af;--or:#ff4f00;--or2:#ff8a4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}
+.btn.p:hover{background:#ff6a26}
+:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--or);display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+@media(max-width:720px){.links a:not(.k){display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><i>EA</i>Edison Aparicio</a>
+  <div class="links">
+    <a href="#sobre-mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="#proyectos" class="k">Proyectos</a><a href="#stack">Stack</a><a href="#contacto" class="k">Contacto</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero h1 span{display:block;color:var(--mute);font-weight:500}
+.role{display:inline-flex;align-items:center;gap:8px;color:var(--mute);margin-bottom:18px;font-size:15px}
+.role b{width:9px;height:9px;border-radius:50%;background:#3ecf6e;box-shadow:0 0 0 4px #3ecf6e22}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.canvas{margin-top:clamp(28px,4vw,48px);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;background:var(--panel);background-image:radial-gradient(#2f3136 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:13px "Geist Mono",monospace;color:var(--mute)}
+.bar s{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar em{margin-left:auto;font-style:normal;color:#3ecf6e}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Geist,sans-serif}
+@media(max-width:900px){.top{grid-template-columns:1fr;gap:8px}}
+@media(max-width:600px){.fig{height:470px}}
+</style>
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="role"><b></b>Disponible para trabajar · San Gil, Santander</div>
+      <h1>Edison Aparicio<span>Desarrollador front-end que automatiza negocios reales.</span></h1>
+    </div>
+    <div>
+      <p class="lead">Llevo desde 2016 dirigiendo mis propias tiendas. Hoy construyo interfaces web, bots y agentes de IA que resuelven los problemas que yo mismo viví como comerciante.</p>
+      <div class="cta">
+        <a class="btn p" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/edzion760">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/edison-aparicio-86804181">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <div class="bar"><s></s><s></s><s></s>&nbsp;flujo-pedidos.json<em>● Activo</em></div>
+    <div class="fig"><svg id="flow" role="img" aria-label="Flujo de automatización: un mensaje de WhatsApp pasa por un agente de IA, se registra en Google Sheets y el pedido queda confirmado"></svg></div>
+  </div>
+</div></header>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.about p{margin:0 0 14px;font-size:17px}
+.me{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;margin-top:28px;border:1px solid var(--line)}
+@media(max-width:800px){.me{max-width:300px}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.facts b{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;color:var(--or2);line-height:1.1}
+.facts span{color:var(--mute);font-size:14px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="sobre-mi"><div class="wrap about">
+  <div>
+    <h2>Pienso como dueño de negocio y construyo como desarrollador.</h2>
+    <img class="me" src="foto-edison.webp" width="640" height="640" alt="Foto de Edison Aparicio">
+  </div>
+  <div>
+    <p>Soy empresario de materiales para construcción liviana con tiendas en San Gil y Socorro. Esa experiencia me enseñó dónde se pierde tiempo y dinero en un negocio pequeño: pedidos tomados a mano, inventarios desordenados y clientes sin respuesta.</p>
+    <p>Me estoy formando como desarrollador en Campuslands y combino el desarrollo front-end con la automatización: interfaces claras, flujos en n8n y agentes de IA conectados a las herramientas que los negocios ya usan. Me interesa especialmente el análisis de datos para tomar mejores decisiones.</p>
+    <div class="facts">
+      <div><b>2016</b><span>Empresario desde ese año</span></div>
+      <div><b>4</b><span>Proyectos propios en marcha</span></div>
+      <div><b>2</b><span>Empresas registradas</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.head .lead{margin:0;max-width:46ch}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.svc svg{width:40px;height:40px;margin-bottom:14px}
+.svc h3{font-size:19px;margin-bottom:8px}
+.svc p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.svc ul{margin:0;padding-left:18px;font-size:15px}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="servicios"><div class="wrap">
+  <div class="head"><h2>Mis servicios</h2><p class="lead">Lo que puedo aportar a un equipo o a un negocio desde el primer día.</p></div>
+  <div class="svc">
+    <article>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#ff8a4d" stroke-width="2"><rect x="4" y="7" width="32" height="24" rx="3"/><path d="M4 13h32M14 36h12M20 31v5"/><path d="m15 19-3 3 3 3M25 19l3 3-3 3" stroke="#e9eaec"/></svg>
+      <h3>Desarrollo front-end</h3>
+      <p>Interfaces web limpias y adaptables a cualquier pantalla.</p>
+      <ul><li>Landing pages y sitios</li><li>Diseño responsive</li><li>Maquetación desde Figma</li></ul>
+    </article>
+    <article>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#ff8a4d" stroke-width="2"><rect x="3" y="15" width="10" height="10" rx="2"/><rect x="27" y="6" width="10" height="10" rx="2"/><rect x="27" y="24" width="10" height="10" rx="2"/><path d="M13 20h6c3 0 3-9 8-9M19 20c3 0 3 9 8 9" stroke="#e9eaec"/></svg>
+      <h3>Automatización con n8n</h3>
+      <p>Flujos que conectan apps y eliminan tareas repetitivas.</p>
+      <ul><li>Bots de Telegram y WhatsApp</li><li>Integración con Google Sheets</li><li>Notificaciones y reportes</li></ul>
+    </article>
+    <article>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#ff8a4d" stroke-width="2"><path d="M8 10h24v16H18l-7 6v-6H8z"/><circle cx="15" cy="18" r="1.5" fill="#e9eaec" stroke="none"/><circle cx="20" cy="18" r="1.5" fill="#e9eaec" stroke="none"/><circle cx="25" cy="18" r="1.5" fill="#e9eaec" stroke="none"/></svg>
+      <h3>Agentes de IA</h3>
+      <p>Asistentes que atienden, venden y registran por ti.</p>
+      <ul><li>Atención al cliente 24/7</li><li>Toma de pedidos</li><li>Campañas de marketing</li></ul>
+    </article>
+    <article>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#ff8a4d" stroke-width="2"><path d="M5 34h30"/><rect x="8" y="20" width="6" height="14" stroke="#e9eaec"/><rect x="17" y="12" width="6" height="22"/><rect x="26" y="6" width="6" height="28" stroke="#e9eaec"/></svg>
+      <h3>Datos y tableros</h3>
+      <p>Información del negocio convertida en decisiones.</p>
+      <ul><li>Análisis de ventas</li><li>Control de inventarios</li><li>Tableros de indicadores</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.star{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:16px}
+.star .txt{padding:clamp(22px,3vw,40px)}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--or2);border:1px solid #ff4f0055;background:#ff4f0014;border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.star h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+dl{margin:18px 0;display:grid;gap:12px}
+dt{font-weight:600;font-size:15px}
+dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chips span{font:13px "Geist Mono",monospace;padding:5px 10px;border-radius:7px;background:var(--panel2);border:1px solid var(--line)}
+.links2{display:flex;flex-wrap:wrap;gap:10px}
+.shot{background:linear-gradient(160deg,#ff4f00,#c73a00);padding:clamp(20px,3vw,36px);display:grid;place-items:center;align-content:center}
+.phone{width:min(270px,100%);background:#0f1012;border-radius:28px;padding:12px;box-shadow:0 18px 40px #0007}
+.screen{background:#ece5dd;border-radius:18px;overflow:hidden;color:#111;font-size:13px}
+.screen header{background:#075e54;color:#fff;padding:10px 12px;font-weight:600;display:flex;gap:8px;align-items:center}
+.screen header i{width:26px;height:26px;border-radius:50%;background:#ff4f00;display:grid;place-items:center;font-style:normal;font-size:11px}
+.msgs{padding:12px;display:grid;gap:8px}
+.m{max-width:85%;padding:7px 10px;border-radius:9px;background:#fff;line-height:1.35;box-shadow:0 1px 0 #0001}
+.m.me{justify-self:end;background:#dcf8c6}
+.m small{display:block;color:#667;font-size:11px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px;margin:0 0 6px}
+.card .links2{margin-top:auto}
+.card .chips{margin:14px 0 18px}
+@media(max-width:900px){.star{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(min-width:620px) and (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:last-child{grid-column:1/-1}}
+</style>
+<section class="band alt" id="proyectos"><div class="wrap">
+  <div class="head"><h2>Proyectos</h2><p class="lead">Productos reales, nacidos de necesidades reales: mías y de otros comerciantes.</p></div>
+
+  <article class="star">
+    <div class="txt">
+      <span class="tag">Proyecto estrella · SaaS</span>
+      <h3>Claro Dígame</h3>
+      <p class="lead">Plataforma que automatiza la toma de pedidos recurrentes para pequeños comerciantes.</p>
+      <dl>
+        <div><dt>Problema</dt><dd>Polleras, panaderías y tiendas reciben a diario los mismos pedidos por WhatsApp y los anotan a mano, con errores y tiempo perdido.</dd></div>
+        <div><dt>Solución</dt><dd>Un sistema que recibe, organiza y confirma los pedidos de forma automática para que el comerciante solo se ocupe de despachar.</dd></div>
+        <div><dt>Siguiente paso</dt><dd>Módulo de inventarios basado en el sistema que uso en mis propias tiendas.</dd></div>
+      </dl>
+      <div class="chips"><span>Web app</span><span>Automatización</span><span>WhatsApp</span><span>IA</span></div>
+      <div class="links2"><a class="btn p" href="https://clarodigame.app">Ver demo en vivo</a><a class="btn" href="https://github.com/edzion760">Repositorio</a></div>
+    </div>
+    <div class="shot" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <header><i>CD</i>Panadería La Espiga</header>
+        <div class="msgs">
+          <div class="m">Buenos días, lo de siempre: 30 pandeyucas y 2 mogollas<small>6:42</small></div>
+          <div class="m me">Pedido recibido ✓<br>30 pandeyucas · 2 mogollas<br>Total: $41.000<small>6:42</small></div>
+          <div class="m me">Sale a las 7:15. ¿Lo confirmo?<small>6:42</small></div>
+          <div class="m">Sí, confirmado<small>6:43</small></div>
+          <div class="m me">Listo, quedó registrado<small>6:43</small></div>
+        </div>
+      </div></div>
+      <p style="margin:14px 0 0;color:#fff;font-size:13px;opacity:.85">Conversación de ejemplo</p>
+    </div>
+  </article>
+
+  <div class="grid">
+    <article class="card">
+      <span class="tag">Campuslands · 2026</span>
+      <h3>TutorBot</h3>
+      <p>Bot de Telegram que acompaña a estudiantes: responde consultas y registra la información en Google Sheets mediante un flujo en n8n.</p>
+      <div class="chips"><span>n8n</span><span>Telegram</span><span>Google Sheets</span></div>
+      <div class="links2"><a class="btn" href="https://github.com/edzion760">Repositorio</a></div>
+    </article>
+    <article class="card">
+      <span class="tag">Startup · Logística</span>
+      <h3>Descargo y Cargo</h3>
+      <p>Plataforma que conecta a quien necesita mover una carga con transportadores disponibles, para reducir viajes vacíos.</p>
+      <div class="chips"><span>Plataforma web</span><span>Marketplace</span></div>
+      <div class="links2"><a class="btn" href="https://descargoycargo.com">Ver sitio</a></div>
+    </article>
+    <article class="card">
+      <span class="tag">Servicio · B2B</span>
+      <h3>WhatsApp con IA</h3>
+      <p>Paquetes básico, intermedio y avanzado de atención automática por WhatsApp para negocios, ofrecidos por mi empresa Tecnología y Automatizaciones S.A.S.</p>
+      <div class="chips"><span>Agentes IA</span><span>WhatsApp</span><span>n8n</span></div>
+      <div class="links2"><a class="btn" href="#contacto">Solicitar información</a></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stk div{border-top:3px solid var(--or);padding-top:16px}
+.stk h3{font-size:18px;margin-bottom:12px}
+.stk div:nth-child(even){border-color:var(--mute)}
+.stk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stk li{font:14px "Geist Mono",monospace;padding:6px 11px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+@media(max-width:900px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.stk{grid-template-columns:1fr}}
+</style>
+<section class="band" id="stack"><div class="wrap">
+  <div class="head"><h2>Tecnologías</h2><p class="lead">Las herramientas con las que trabajo, agrupadas por área.</p></div>
+  <div class="stk">
+    <div><h3>Front-end</h3><ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive</li></ul></div>
+    <div><h3>Automatización e IA</h3><ul><li>n8n</li><li>Telegram Bot API</li><li>WhatsApp</li><li>Agentes IA</li><li>ElevenLabs</li></ul></div>
+    <div><h3>Datos</h3><ul><li>Google Sheets</li><li>Análisis de datos</li><li>Tableros</li></ul></div>
+    <div><h3>Colaboración</h3><ul><li>Git</li><li>GitHub</li><li>Figma</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.tl div{position:relative;padding:34px 18px 0 0}
+.tl div::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.tl b{font-size:28px;font-weight:600;display:block;line-height:1.1}
+.tl h3{font-size:17px;margin:8px 0 4px}
+.tl p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.tl{grid-template-columns:1fr;gap:26px;padding-left:28px}.tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl div{padding:0}.tl div::before{left:-28px}}
+</style>
+<section class="band alt"><div class="wrap">
+  <div class="head"><h2>Trayectoria</h2></div>
+  <div class="tl">
+    <div><b>2016</b><h3>Primer negocio</h3><p>Empiezo a vender láminas de PVC para cielo raso. Hoy es pvcentro, con dos tiendas.</p></div>
+    <div><b>2026</b><h3>Campuslands</h3><p>Formación como desarrollador de software y proyecto TutorBot.</p></div>
+    <div><b>2026</b><h3>Claro Dígame</h3><p>Lanzo mi SaaS de pedidos recurrentes para pequeños comercios.</p></div>
+    <div><b>2026</b><h3>Mi empresa de tecnología</h3><p>Registro Tecnología y Automatizaciones S.A.S. para ofrecer automatización a empresas.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact h2{font-size:clamp(34px,4.6vw,54px)}
+.rows{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.row:last-child{border:0}
+.row span{color:var(--mute);font-size:14px}
+.row>div{flex:1 1 200px}
+.row a,.row strong{font-weight:500;overflow-wrap:anywhere}
+.row .cp{min-height:36px;padding:0 12px;font-size:14px}
+#ok{color:#3ecf6e;font-size:14px;min-height:20px;margin-top:10px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="band" id="contacto"><div class="wrap contact">
+  <div>
+    <h2>¿Construimos algo juntos?</h2>
+    <p class="lead">Busco un rol como desarrollador front-end y estoy abierto a proyectos de automatización. Respondo rápido.</p>
+    <div class="cta"><a class="btn p" href="mailto:tecnologiayautomatizaciones@gmail.com">Escríbeme</a></div>
+  </div>
+  <div>
+    <div class="rows">
+      <div class="row"><div><span>Correo</span><br><strong>tecnologiayautomatizaciones@gmail.com</strong></div><button class="btn cp" type="button" id="copy">Copiar</button></div>
+      <div class="row"><div><span>GitHub</span><br><a href="https://github.com/edzion760">github.com/edzion760</a></div></div>
+      <div class="row"><div><span>LinkedIn</span><br><a href="https://www.linkedin.com/in/edison-aparicio-86804181">edison-aparicio-86804181</a></div></div>
+      <div class="row"><div><span>Ubicación y modalidad</span><br><strong>San Gil, Santander · Presencial o remoto</strong></div></div>
+    </div>
+    <div id="ok" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Edison Aparicio</span><span>Desarrollador front-end y automatizaciones</span></div></footer>
+
+<script>
+{
+const s=document.getElementById('flow');
+const nodes=[
+  {t:'Mensaje',d:'WhatsApp',c:'#25d366',g:'chat'},
+  {t:'Agente IA',d:'Entiende el pedido',c:'#ff4f00',g:'ai'},
+  {t:'Google Sheets',d:'Registra y suma',c:'#34a853',g:'sheet'},
+  {t:'Pedido listo',d:'Confirma al cliente',c:'#e9eaec',g:'ok'}
+];
+const icon=(g,x,y,c)=>{
+  if(g==='chat')return `<path d="M${x-9} ${y-8}h18v12h-9l-6 5v-5h-3z" fill="none" stroke="${c}" stroke-width="2"/>`;
+  if(g==='ai')return `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/><path d="M${x} ${y-13}v4M${x} ${y+9}v4M${x-13} ${y}h4M${x+9} ${y}h4" stroke="${c}" stroke-width="2"/>`;
+  if(g==='sheet')return `<rect x="${x-8}" y="${y-10}" width="16" height="20" rx="2" fill="none" stroke="${c}" stroke-width="2"/><path d="M${x-8} ${y-3}h16M${x-8} ${y+3}h16M${x} ${y-3}v13" stroke="${c}" stroke-width="1.6"/>`;
+  return `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="${c}" stroke-width="2"/><path d="m${x-5} ${y}l3.5 3.5 6.5-7" fill="none" stroke="${c}" stroke-width="2.2"/>`;
+};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const v=W<600, n=nodes.length;
+  const nw=v?Math.min(W-48,260):Math.min(200,(W-80)/n-28), nh=v?76:96;
+  const pos=nodes.map((_,i)=>v?{x:W/2,y:28+nh/2+i*((H-56-nh)/(n-1))}:{x:40+nw/2+i*((W-80-nw)/(n-1)),y:H/2});
+  let wires='',path='';
+  for(let i=0;i<n-1;i++){
+    const a=pos[i],b=pos[i+1];
+    const d=v?`M${a.x} ${a.y+nh/2} L${b.x} ${b.y-nh/2}`:`M${a.x+nw/2} ${a.y} C${a.x+nw/2+40} ${a.y} ${b.x-nw/2-40} ${b.y} ${b.x-nw/2} ${b.y}`;
+    wires+=`<path d="${d}" fill="none" stroke="#4a4d55" stroke-width="2"/><circle cx="${v?a.x:a.x+nw/2}" cy="${v?a.y+nh/2:a.y}" r="4" fill="#4a4d55"/><circle cx="${v?b.x:b.x-nw/2}" cy="${v?b.y-nh/2:b.y}" r="4" fill="#4a4d55"/>`;
+    path+=(i?' ':'')+d.replace(/^M/,i?'L':'M');
+  }
+  const boxes=nodes.map((nd,i)=>{const p=pos[i],x=p.x-nw/2,y=p.y-nh/2;
+    const ix=v?x+34:p.x, iy=v?p.y:y+30;
+    const lab=v?`<text x="${x+64}" y="${p.y-4}" fill="#e9eaec" font-size="15" font-weight="600">${nd.t}</text><text x="${x+64}" y="${p.y+16}" fill="#a3a7af" font-size="13">${nd.d}</text>`
+      :`<text x="${p.x}" y="${y+64}" fill="#e9eaec" font-size="15" font-weight="600" text-anchor="middle">${nd.t}</text><text x="${p.x}" y="${y+83}" fill="#a3a7af" font-size="13" text-anchor="middle">${nd.d}</text>`;
+    return `<rect x="${x}" y="${y}" width="${nw}" height="${nh}" rx="14" fill="#232428" stroke="${i===1?'#ff4f00':'#3a3c43'}" stroke-width="${i===1?2:1}"/><rect x="${x}" y="${y}" width="${nw}" height="${nh}" rx="14" fill="none"/>${icon(nd.g,ix,iy,nd.c)}${lab}`;}).join('');
+  const tok=calm?'':`<circle r="7" fill="#ff4f00"><animateMotion dur="5s" repeatCount="indefinite" path="${path}"/></circle><circle r="13" fill="#ff4f00" opacity=".25"><animateMotion dur="5s" repeatCount="indefinite" path="${path}"/></circle>`;
+  s.innerHTML=wires+tok+boxes;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const ok=document.getElementById('ok');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('tecnologiayautomatizaciones@gmail.com');ok.textContent='Correo copiado.';}
+  catch(e){ok.textContent='No se pudo copiar. Correo: tecnologiayautomatizaciones@gmail.com';}
+  setTimeout(()=>ok.textContent='',3000);
+});
+}
+</script>
+</body>
+</html>
