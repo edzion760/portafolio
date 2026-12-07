@@ -95,8 +95,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .alt{background:var(--panel);border-block:1px solid var(--line)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
 .about p{margin:0 0 14px;font-size:17px}
-.me{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;margin-top:28px;border:1px solid var(--line)}
-@media(max-width:800px){.me{max-width:300px}}
+.foto{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;margin-top:28px;border:1px solid var(--line)}
+@media(max-width:800px){.foto{max-width:300px}}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
 .facts div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
 .facts b{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;color:var(--or2);line-height:1.1}
@@ -107,7 +107,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <section class="band alt" id="sobre-mi"><div class="wrap about">
   <div>
     <h2>Pienso como dueño de negocio y construyo como desarrollador.</h2>
-    <img class="me" src="foto-edison.webp" width="640" height="640" alt="Foto de Edison Aparicio">
+    <img class="foto" src="foto-edison.webp" width="640" height="640" alt="Foto de Edison Aparicio">
   </div>
   <div>
     <p>Soy empresario de materiales para construcción liviana con tiendas en San Gil y Socorro. Esa experiencia me enseñó dónde se pierde tiempo y dinero en un negocio pequeño: pedidos tomados a mano, inventarios desordenados y clientes sin respuesta.</p>
@@ -163,7 +163,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 </div></section>
 
 <style>
-.star{display:grid;margin-bottom:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:16px}
+.stars{display:grid;gap:16px;margin-bottom:16px}
+@media(min-width:901px){.stars{grid-auto-rows:1fr}}
+.star{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
 .star .txt{padding:clamp(22px,3vw,40px)}
 .tag{display:inline-block;font-size:13px;font-weight:500;color:var(--or2);border:1px solid #ff4f0055;background:#ff4f0014;border-radius:999px;padding:3px 10px;margin-bottom:14px}
 .star h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
@@ -215,6 +217,7 @@ dd{margin:2px 0 0;color:var(--mute);font-size:15px}
 <section class="band alt" id="proyectos"><div class="wrap">
   <div class="head"><h2>Proyectos</h2><p class="lead">Productos reales, nacidos de necesidades reales: mías y de otros comerciantes.</p></div>
 
+  <div class="stars">
   <article class="star">
     <div class="txt">
       <span class="tag">Proyecto estrella · SaaS</span>
@@ -274,6 +277,8 @@ dd{margin:2px 0 0;color:var(--mute);font-size:15px}
       <div class="links2"><a class="btn p" href="https://descargoycargo.com">Ver sitio en vivo</a><a class="btn" href="https://github.com/edzion760/Descargo-y-Cargo">Repositorio</a></div>
     </div>
   </article>
+
+  </div>
 
   <div class="grid">
     <article class="card">
